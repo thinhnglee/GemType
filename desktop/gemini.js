@@ -15,10 +15,11 @@ const REFINE_PROMPTS = {
 };
 
 // Rewrites tend to turn "maybe we must" into "we must" or add polite filler.
+// No samples from other languages here: Gemini then answers in that language.
 const KEEP_MEANING =
-  'Do not change what is said: keep how certain or tentative each statement is (maybe, probably, "chắc", "có thể"), ' +
-  'keep the forms of address (such as Vietnamese anh/chị/em/mình), keep English and technical terms as written, ' +
-  'and do not add facts, reasons, or suggestions that are not in the text.';
+  'Do not change what is said: keep how certain or tentative each statement is, ' +
+  'keep the pronouns and forms of address, keep technical terms and loanwords as written, ' +
+  'and do not add facts, reasons, or suggestions that are not in the text. Never translate the text.';
 
 const REFINE_SCHEMA = {
   type: 'OBJECT',

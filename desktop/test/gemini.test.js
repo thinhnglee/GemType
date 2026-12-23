@@ -45,6 +45,9 @@ const envelope = (payload) => ({
       return envelope({ rewritten: 'ok' });
     }));
     assert.strictEqual(/how certain or tentative/.test(prompt), action !== 'fix', action);
+    // sample words from one language made Gemini translate English into it
+    assert.ok(!/\p{L}/u.test(prompt.replace(/[a-z]/gi, '')), `${action}: no non-English samples`);
+    assert.strictEqual(/Never translate/.test(prompt), action !== 'fix', action);
   }
 
   // 3. error mapping
