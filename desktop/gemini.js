@@ -14,6 +14,12 @@ const REFINE_PROMPTS = {
   casual: 'Rewrite the text in a friendly, casual, conversational tone.',
 };
 
+// Rewrites tend to turn "maybe we must" into "we must" or add polite filler.
+const KEEP_MEANING =
+  'Do not change what is said: keep how certain or tentative each statement is (maybe, probably, "chắc", "có thể"), ' +
+  'keep the forms of address (such as Vietnamese anh/chị/em/mình), keep English and technical terms as written, ' +
+  'and do not add facts, reasons, or suggestions that are not in the text.';
+
 const REFINE_SCHEMA = {
   type: 'OBJECT',
   properties: { rewritten: { type: 'STRING' } },
@@ -48,7 +54,8 @@ async function callGemini(settings, body, fetchImpl, timeoutMs = TIMEOUT_MS) {
 
 // Rewrite `text` with the given action. Returns the rewritten string.
 async function refine(text, action, settings, fetchImpl, timeoutMs) {
-  const instruction = REFINE_PROMPTS[action] || REFINE_PROMPTS.fix;
+  const prompt = REFINE_PROMPTS[action] || REFINE_PROMPTS.fix;
+  const instruction = prompt === REFINE_PROMPTS.fix ? prompt : `${prompt} ${KEEP_MEANING}`;
   const lang =
     !settings.language || settings.language === 'auto'
       ? 'Preserve the language of the original text.'

@@ -141,7 +141,7 @@ let currentJob = null; // { text, previousClipboard, action }
 
 function createPopup() {
   popup = new BrowserWindow({
-    width: 460, height: 260, show: false, frame: false, resizable: false,
+    width: 580, height: 360, show: false, frame: false, resizable: false,
     alwaysOnTop: true, skipTaskbar: true, transparent: true, hasShadow: true,
     // Windows delivers clicks to a non-focusable window, so there the target app
     // simply never loses focus or its selection. macOS does not (it just beeps),

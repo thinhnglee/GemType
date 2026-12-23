@@ -4,9 +4,10 @@
 <meta charset="utf-8" />
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body { background: transparent; }
+  html, body { background: transparent; color-scheme: dark; }
+  button { font-family: inherit; }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", Roboto, sans-serif;
     padding: 6px; -webkit-user-select: none; user-select: none;
   }
   .card {
@@ -23,9 +24,9 @@
   .head b { font-size: 13px; flex: 1; }
   .head .x { -webkit-app-region: no-drag; cursor: pointer; color: #8b949e; font-size: 15px; padding: 2px 7px; border-radius: 5px; }
   .head .x:hover { background: rgba(255,255,255,.08); }
-  .body { flex: 1; overflow-y: auto; padding: 12px 14px; font-size: 13.5px; line-height: 1.55; }
-  .orig { color: #f87171; text-decoration: line-through; opacity: .75; display: block; margin-bottom: 8px; }
-  .res  { color: #7ee2c0; font-weight: 600; display: block; -webkit-user-select: text; user-select: text; }
+  .body { flex: 1; overflow-y: auto; padding: 12px 14px; font-size: 13.5px; line-height: 1.6; }
+  .orig { color: #f87171; text-decoration: line-through; opacity: .75; display: block; margin-bottom: 8px; font-size: 13px; }
+  .res  { color: #7ee2c0; font-size: 15px; font-weight: 500; display: block; -webkit-user-select: text; user-select: text; }
   .muted { color: #8b949e; }
   .spin { width: 16px; height: 16px; border: 2px solid rgba(255,255,255,.2); border-top-color: #10a37f;
     border-radius: 50%; animation: r .8s linear infinite; display: inline-block; vertical-align: -3px; margin-right: 8px; }

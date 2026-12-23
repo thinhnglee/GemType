@@ -37,6 +37,16 @@ const envelope = (payload) => ({
   });
   assert.strictEqual(await AI.refine('yo', 'formal', { apiKey: 'K' }, f2), 'Good day.');
 
+  // 2b. every rewrite is told not to shift the meaning; fix stays minimal
+  for (const action of Object.keys(AI.REFINE_PROMPTS)) {
+    let prompt;
+    await AI.refine('x', action, { apiKey: 'K' }, fakeFetch((u, o, body) => {
+      prompt = body.systemInstruction.parts[0].text;
+      return envelope({ rewritten: 'ok' });
+    }));
+    assert.strictEqual(/how certain or tentative/.test(prompt), action !== 'fix', action);
+  }
+
   // 3. error mapping
   await assert.rejects(() => AI.refine('x', 'fix', { apiKey: '' }, f1), /NO_API_KEY/);
   const f429 = async () => ({ ok: false, status: 429, json: async () => ({}) });
