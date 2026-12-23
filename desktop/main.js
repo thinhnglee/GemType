@@ -11,13 +11,13 @@
 
 const {
   app, Tray, Menu, BrowserWindow, globalShortcut, clipboard,
-  ipcMain, screen, systemPreferences, nativeImage, shell, dialog,
+  ipcMain, screen, systemPreferences, nativeImage, shell, dialog, safeStorage,
 } = require('electron');
 const path = require('path');
-const fs = require('fs');
 const { exec } = require('child_process');
 const AI = require('./gemini.js');
 const { createWinHelper } = require('./winhelper.js');
+const { createSettingsStore } = require('./settingsstore.js');
 const { createClipboardKeeper } = require('./clipboardkeeper.js');
 
 const isMac = process.platform === 'darwin';
@@ -30,19 +30,15 @@ const SITE_URL = 'https://gemtype.matily.org';
 const MATILY_URL = 'https://matily.org';
 
 // ---------------------------------------------------------------------------
-// Settings (plain JSON in userData)
+// Settings (JSON in userData, API key encrypted)
 
-const settingsPath = () => path.join(app.getPath('userData'), 'settings.json');
-const DEFAULT_SETTINGS = { apiKey: '', model: 'gemini-3.1-flash-lite', language: 'auto' };
-
-function loadSettings() {
-  try { return { ...DEFAULT_SETTINGS, ...JSON.parse(fs.readFileSync(settingsPath(), 'utf8')) }; }
-  catch { return { ...DEFAULT_SETTINGS }; }
-}
-function saveSettings(s) {
-  fs.mkdirSync(app.getPath('userData'), { recursive: true });
-  fs.writeFileSync(settingsPath(), JSON.stringify(s, null, 2));
-}
+const settingsStore = createSettingsStore({
+  file: () => path.join(app.getPath('userData'), 'settings.json'),
+  safeStorage,
+  defaults: { apiKey: '', model: 'gemini-3.1-flash-lite', language: 'auto' },
+});
+const loadSettings = settingsStore.load;
+const saveSettings = settingsStore.save;
 
 // ---------------------------------------------------------------------------
 // OS keystrokes (copy / paste into the frontmost app)

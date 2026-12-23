@@ -38,6 +38,7 @@ const electron = {
   globalShortcut: { register: (k, cb) => { keys[k] = cb; return true; }, unregister: (k) => { delete keys[k]; }, unregisterAll() {} },
   ipcMain: { on() {}, handle() {} },
   BrowserWindow, clipboard: clip,
+  safeStorage: { isEncryptionAvailable: () => true, encryptString: (t) => Buffer.from('enc' + t), decryptString: (b) => b.toString().slice(3) },
 };
 
 let sent = [];
@@ -59,7 +60,9 @@ Module._load = function (id, ...rest) {
 };
 
 let geminiMs = 0;
-global.fetch = async () => {
+let sentKey;
+global.fetch = async (_url, opts) => {
+  sentKey = opts.headers['x-goog-api-key'];
   await wait(geminiMs);
   return { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: '{"rewritten":"she doesn\'t"}' }] } }] }) };
 };
@@ -81,6 +84,7 @@ async function fix() {
   keys.Enter();
   await wait(1000);
   assert.deepStrictEqual(sent, ['front', 'copy', 'activate 42', 'paste']);
+  assert.strictEqual(sentKey, 'K', 'the stored key is decrypted for the request');
   assert.strictEqual(clip.text, "she doesn't");
   assert.strictEqual(popup.shown, false);
   await wait(4000);
